@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Graze With Ashlee | Wedding Charcuterie Catering</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --cream: #fff8ef;
+      --blush: #f6d8cf;
+      --rose: #c97867;
+      --wine: #5b1f27;
+      --charcoal: #251f1d;
+      --gold: #c89b5a;
+      --sage: #87986a;
+      --white: #ffffff;
+      --shadow: 0 25px 70px rgba(37, 31, 29, .16);
+      --radius: 28px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      color: var(--charcoal);
+      background: var(--cream);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .announcement {
+      background: var(--wine);
+      color: var(--cream);
+      text-align: center;
+      padding: 10px 18px;
+      font-size: 14px;
+      letter-spacing: .3px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 248, 239, .86);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(91, 31, 39, .08);
+    }
+
+    .nav {
+      max-width: 1180px;
+      margin: auto;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-family: "Playfair Display", serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--wine);
+      white-space: nowrap;
+    }
+
+    .logo span {
+      color: var(--rose);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .nav-links a {
+      opacity: .8;
+    }
+
+    .nav-links a:hover {
+      opacity: 1;
+      color: var(--rose);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: .25s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--wine);
+      color: var(--cream);
+      box-shadow: 0 12px 28px rgba(91, 31, 39, .25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background: #42171d;
+    }
+
+    .btn-light {
+      background: var(--white);
+      color: var(--wine);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(91, 31, 39, .25);
+      color: var(--wine);
+      background: transparent;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 88vh;
+      display: grid;
+      place-items: center;
+      padding: 90px 22px;
+      background:
+        linear-gradient(rgba(37,31,29,.52), rgba(37,31,29,.42)),
+        url("https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1800&q=85") center/cover;
+      color: var(--white);
+    }
+
+    .hero-content {
+      max-width: 1050px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.16);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,.28);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(54px, 9vw, 112px);
+      line-height: .9;
+      letter-spacing: -2px;
+      margin-bottom: 24px;
+    }
+
+    .hero p {
+      max-width: 760px;
+      margin: 0 auto 34px;
+      font-size: clamp(18px, 2vw, 23px);
+      line-height: 1.65;
+      color: rgba(255,255,255,.9);
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .floating-card {
+      position: absolute;
+      bottom: -54px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1060px, calc(100% - 36px));
+      background: rgba(255,255,255,.94);
+      color: var(--charcoal);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .stat {
+      padding: 18px;
+      border-radius: 22px;
+      background: var(--cream);
+      text-align: center;
+    }
+
+    .stat strong {
+      font-family: "Playfair Display", serif;
+      color: var(--wine);
+      font-size: 30px;
+      display: block;
+    }
+
+    .stat span {
+      font-size: 13px;
+      font-weight: 700;
+      opacity: .7;
+    }
+
+    section {
+      padding: 110px 22px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: auto;
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 58px;
+    }
+
+    .section-heading .kicker {
+      color: var(--rose);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(38px, 5vw, 64px);
+      line-height: 1;
+      color: var(--wine);
+      margin-bottom: 18px;
+    }
+
+    .section-heading p {
+      font-size: 17px;
+      line-height: 1.8;
+      color: rgba(37,31,29,.72);
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 18px 45px rgba(37,31,29,.08);
+      transition: .25s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-7px);
+      box-shadow: var(--shadow);
+    }
+
+    .service-card img {
+      height: 250px;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    .service-card div {
+      padding: 26px;
+    }
+
+    .service-card h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 28px;
+      color: var(--wine);
+      margin-bottom: 12px;
+    }
+
+    .service-card p {
+      line-height: 1.7;
+      color: rgba(37,31,29,.7);
+    }
+
+    .feature {
+      background: var(--wine);
+      color: var(--cream);
+      border-radius: 42px;
+      padding: 48px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 42px;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .feature img {
+      border-radius: 32px;
+      height: 520px;
+      width: 100%;
+      object-fit: cover;
+      box-shadow: 0 25px 70px rgba(0,0,0,.25);
+    }
+
+    .feature h2 {
+      color: var(--cream);
+    }
+
+    .feature p {
+      font-size: 17px;
+      line-height: 1.85;
+      color: rgba(255,248,239,.84);
+      margin-bottom: 24px;
+    }
+
+    .checklist {
+      display: grid;
+      gap: 14px;
+      margin: 26px 0;
+    }
+
+    .check {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-weight: 600;
+    }
+
+    .check span {
+      color: var(--gold);
+      font-weight: 900;
+    }
+
+    .packages {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .package {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: 0 18px 45px rgba(37,31,29,.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .package.featured {
+      border: 2px solid var(--gold);
+      transform: scale(1.03);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--blush);
+      color: var(--wine);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .package h3 {
+      font-family: "Playfair Display", serif;
+      color: var(--wine);
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .package p {
+      color: rgba(37,31,29,.68);
+      line-height: 1.7;
+      margin-bottom: 22px;
+    }
+
+    .package ul {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .package li::before {
+      content: "✓";
+      color: var(--rose);
+      font-weight: 900;
+      margin-right: 10px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .gallery img {
+      height: 280px;
+      width: 100%;
+      object-fit: cover;
+      border-radius: 24px;
+      box-shadow: 0 16px 35px rgba(37,31,29,.09);
+    }
+
+    .gallery img:nth-child(2),
+    .gallery img:nth-child(5) {
+      transform: translateY(28px);
+    }
+
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .quote {
+      background: var(--white);
+      padding: 32px;
+      border-radius: var(--radius);
+      box-shadow: 0 18px 45px rgba(37,31,29,.08);
+    }
+
+    .quote p {
+      line-height: 1.8;
+      color: rgba(37,31,29,.75);
+      margin-bottom: 20px;
+    }
+
+    .quote strong {
+      color: var(--wine);
+    }
+
+    .contact {
+      background:
+        linear-gradient(rgba(91,31,39,.88), rgba(91,31,39,.88)),
+        url("https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1800&q=85") center/cover;
+      color: var(--cream);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 34px;
+      align-items: start;
+    }
+
+    .contact h2 {
+      color: var(--cream);
+    }
+
+    .contact p {
+      line-height: 1.8;
+      color: rgba(255,248,239,.82);
+      margin-bottom: 22px;
+    }
+
+    .contact-card,
+    form {
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.18);
+      backdrop-filter: blur(16px);
+      border-radius: var(--radius);
+      padding: 32px;
+    }
+
+    .contact-card a {
+      display: block;
+      font-family: "Playfair Display", serif;
+      font-size: 34px;
+      color: var(--white);
+      margin: 20px 0;
+    }
+
+    form {
+      display: grid;
+      gap: 16px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 16px 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.26);
+      background: rgba(255,255,255,.9);
+      font: inherit;
+      outline: none;
+    }
+
+    textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    footer {
+      background: #211819;
+      color: rgba(255,248,239,.72);
+      padding: 34px 22px;
+      text-align: center;
+    }
+
+    footer strong {
+      color: var(--cream);
+      font-family: "Playfair Display", serif;
+      font-size: 24px;
+    }
+
+    .mobile-call {
+      display: none;
+      position: fixed;
+      bottom: 18px;
+      left: 18px;
+      right: 18px;
+      z-index: 100;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .nav-links {
+        display: none;
+      }
+
+      .floating-card,
+      .services,
+      .packages,
+      .testimonials,
+      .contact-grid,
+      .feature {
+        grid-template-columns: 1fr;
+      }
+
+      .floating-card {
+        position: static;
+        transform: none;
+        margin-top: 32px;
+      }
+
+      .hero {
+        padding-bottom: 40px;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .gallery img:nth-child(2),
+      .gallery img:nth-child(5) {
+        transform: none;
+      }
+
+      .package.featured {
+        transform: none;
+      }
+
+      .mobile-call {
+        display: block;
+      }
+
+      section {
+        padding: 80px 18px;
+      }
+
+      .feature {
+        padding: 28px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 58px;
+      }
+
+      .hero p {
+        font-size: 17px;
+      }
+
+      .contact-card a {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="announcement">
+    Now booking weddings, bridal showers, engagement parties, and luxury grazing tables.
+  </div>
+
+  <header>
+    <nav class="nav">
+      <a href="#" class="logo">Graze <span>With</span> Ashlee</a>
+
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#packages">Packages</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <a class="btn btn-primary" href="tel:9727628318">Call Now</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <div class="eyebrow">Wedding Charcuterie Catering</div>
+        <h1>Beautiful grazing tables for unforgettable celebrations.</h1>
+        <p>
+          Elegant charcuterie spreads, wedding grazing tables, bridal bites, and cocktail-hour boards designed to look stunning, taste incredible, and make your event feel effortless.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">Request a Wedding Quote</a>
+          <a href="tel:9727628318" class="btn btn-light">Call (972) 762-8318</a>
+        </div>
+
+        <div class="floating-card">
+          <div class="stat">
+            <strong>Weddings</strong>
+            <span>Receptions & Showers</span>
+          </div>
+          <div class="stat">
+            <strong>Luxury</strong>
+            <span>Grazing Displays</span>
+          </div>
+          <div class="stat">
+            <strong>Fresh</strong>
+            <span>Seasonal Ingredients</span>
+          </div>
+          <div class="stat">
+            <strong>Custom</strong>
+            <span>Boards & Tables</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-heading">
+          <div class="kicker">What We Create</div>
+          <h2>Designed to be the centerpiece of your event.</h2>
+          <p>
+            From intimate bridal brunches to full wedding receptions, Graze With Ashlee creates picture-perfect charcuterie experiences that feel elevated, warm, and memorable.
+          </p>
+        </div>
+
+        <div class="services">
+          <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1625944525533-473f1a3d54e7?auto=format&fit=crop&w=900&q=85" alt="Charcuterie board">
+            <div>
+              <h3>Wedding Grazing Tables</h3>
+              <p>Large-format spreads styled with meats, cheeses, fruits, nuts, crackers, florals, and beautiful finishing details.</p>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=900&q=85" alt="Wedding catering setup">
+            <div>
+              <h3>Cocktail Hour Boards</h3>
+              <p>Elegant bite-sized displays perfect for keeping guests happy while photos, transitions, or reception setup happen.</p>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=900&q=85" alt="Wedding table">
+            <div>
+              <h3>Bridal Events</h3>
+              <p>Perfect for bridal showers, bachelorette nights, proposal parties, engagement celebrations, and morning-of wedding suites.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="feature">
+          <div>
+            <div class="kicker">The Graze With Ashlee Experience</div>
+            <h2>Luxury presentation without the stress.</h2>
+            <p>
+              Your wedding food should feel beautiful, thoughtful, and effortless. We handle the styling, setup, and display details so your guests can enjoy a stunning spread the moment they walk in.
+            </p>
+
+            <div class="checklist">
+              <div class="check"><span>✓</span> Custom color and theme matching</div>
+              <div class="check"><span>✓</span> Wedding-ready presentation and styling</div>
+              <div class="check"><span>✓</span> Sweet, savory, and seasonal pairings</div>
+              <div class="check"><span>✓</span> Setup options for small or large guest counts</div>
+            </div>
+
+            <a href="#contact" class="btn btn-light">Start Planning</a>
+          </div>
+
+          <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1000&q=85" alt="Elegant wedding reception">
+        </div>
+      </div>
+    </section>
+
+    <section id="packages">
+      <div class="container">
+        <div class="section-heading">
+          <div class="kicker">Packages</div>
+          <h2>Simple options for every celebration size.</h2>
+          <p>
+            Every event is customized, but these packages give couples a clear place to start.
+          </p>
+        </div>
+
+        <div class="packages">
+          <div class="package">
+            <span class="badge">Intimate</span>
+            <h3>The Bridal Board</h3>
+            <p>Perfect for getting-ready suites, bridal brunches, or smaller pre-wedding celebrations.</p>
+            <ul>
+              <li>Styled charcuterie board</li>
+              <li>Seasonal fruit and accents</li>
+              <li>Sweet and savory pairings</li>
+              <li>Great for small gatherings</li>
+            </ul>
+            <a href="#contact" class="btn btn-outline">Ask About This</a>
+          </div>
+
+          <div class="package featured">
+            <span class="badge">Most Popular</span>
+            <h3>The Wedding Graze</h3>
+            <p>A full grazing table designed to wow guests during cocktail hour or reception entry.</p>
+            <ul>
+              <li>Large styled grazing table</li>
+              <li>Premium meats and cheeses</li>
+              <li>Fresh fruit, crackers, nuts, dips</li>
+              <li>Styled display with elegant details</li>
+            </ul>
+            <a href="#contact" class="btn btn-primary">Request Quote</a>
+          </div>
+
+          <div class="package">
+            <span class="badge">Signature</span>
+            <h3>The Luxe Reception</h3>
+            <p>A high-impact premium spread for couples wanting the display to become part of the decor.</p>
+            <ul>
+              <li>Premium grazing installation</li>
+              <li>Theme-inspired styling</li>
+              <li>Layered heights and florals</li>
+              <li>Designed for larger events</li>
+            </ul>
+            <a href="#contact" class="btn btn-outline">Plan My Event</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="container">
+        <div class="section-heading">
+          <div class="kicker">Gallery</div>
+          <h2>Food that photographs beautifully.</h2>
+          <p>
+            Guests eat with their eyes first. Every table is styled to feel abundant, romantic, and wedding-ready.
+          </p>
+        </div>
+
+        <div class="gallery">
+          <img src="https://images.unsplash.com/photo-1604909052743-94e838986d24?auto=format&fit=crop&w=700&q=85" alt="Cheese and fruit spread">
+          <img src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=700&q=85" alt="Catering table">
+          <img src="https://images.unsplash.com/photo-1529519195486-16945f0fb37f?auto=format&fit=crop&w=700&q=85" alt="Wedding table decor">
+          <img src="https://images.unsplash.com/photo-1543353071-10c8ba85a904?auto=format&fit=crop&w=700&q=85" alt="Fresh appetizer board">
+          <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?auto=format&fit=crop&w=700&q=85" alt="Prepared food">
+          <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=85" alt="Wedding celebration">
+          <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=700&q=85" alt="Elegant catering">
+          <img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=700&q=85" alt="Wedding reception">
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-heading">
+          <div class="kicker">Client Love</div>
+          <h2>Made to feel personal.</h2>
+        </div>
+
+        <div class="testimonials">
+          <div class="quote">
+            <p>“The grazing table was one of the first things our guests talked about. It looked gorgeous and fit the wedding perfectly.”</p>
+            <strong>Wedding Client</strong>
+          </div>
+
+          <div class="quote">
+            <p>“Everything felt elevated, fresh, and beautifully styled. It made our cocktail hour feel so much more special.”</p>
+            <strong>Bride-to-Be</strong>
+          </div>
+
+          <div class="quote">
+            <p>“The setup was stunning. It looked like part of the decor and everyone kept going back for more.”</p>
+            <strong>Event Host</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-card">
+            <div class="kicker">Book Your Date</div>
+            <h2>Let’s make your wedding table unforgettable.</h2>
+            <p>
+              Call or submit an inquiry to start planning your custom charcuterie experience.
+            </p>
+
+            <a href="tel:9727628318">(972) 762-8318</a>
+
+            <p>
+              Best for weddings, bridal showers, engagement parties, cocktail hours, private events, and luxury grazing tables.
+            </p>
+          </div>
+
+          <form>
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Email Address" required>
+            <input type="tel" placeholder="Phone Number">
+            <select>
+              <option>Event Type</option>
+              <option>Wedding</option>
+              <option>Bridal Shower</option>
+              <option>Engagement Party</option>
+              <option>Private Event</option>
+              <option>Other</option>
+            </select>
+            <input type="text" placeholder="Estimated Guest Count">
+            <input type="date">
+            <textarea placeholder="Tell us about your event, theme, location, and what you’re envisioning."></textarea>
+            <button class="btn btn-light" type="submit">Submit Inquiry</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>Graze With Ashlee</strong>
+    <p>Wedding charcuterie catering and luxury grazing tables.</p>
+    <p><a href="tel:9727628318">(972) 762-8318</a></p>
+  </footer>
+
+  <a class="btn btn-primary mobile-call" href="tel:9727628318">Call Graze With Ashlee</a>
+</body>
+</html>
